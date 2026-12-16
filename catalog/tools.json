@@ -1,5 +1,5 @@
 {
-  "note": "Free tiers change often. Check pricingUrl before committing to a tool.",
+  "note": "Free tiers change often. Check the pricing page before you commit to a tool.",
   "categories": {
     "Hosting": "Static sites, frontends and full-stack apps from a git push.",
     "Compute": "Run backend code: serverless functions, containers or VMs.",

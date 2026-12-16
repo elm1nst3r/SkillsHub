@@ -1195,7 +1195,7 @@ window.SKILLS_CATALOG = {
     }
   ],
   "tools": {
-    "note": "Free tiers change often. Check pricingUrl before committing to a tool.",
+    "note": "Free tiers change often. Check the pricing page before you commit to a tool.",
     "categories": [
       {
         "name": "Hosting",

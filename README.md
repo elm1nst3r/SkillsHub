@@ -51,6 +51,25 @@ node scripts/build-catalog.mjs
 
 CI runs `node scripts/build-catalog.mjs --check`, which fails if a skill has no summary/tags, uses a tag outside `tagGroups`, or `site/catalog.js` is stale.
 
+## Tools
+
+The **Tools** tab lists services to build on, grouped by category (hosting, compute, database, storage, auth, email, observability and more), with each one's free tier, what to use it for, when to avoid it, and alternatives. It's guidance for architecture choices, not something to install. Link straight to it with `#tools`.
+
+Tools live in `catalog/tools.json`. To add one, append to `tools`:
+
+```json
+{
+  "name": "Cloudflare R2", "vendor": "Cloudflare", "category": "Storage",
+  "url": "https://…", "pricingUrl": "https://…",
+  "summary": "One sentence on what it is.",
+  "freeTier": "What the free tier includes.",
+  "useFor": ["…"], "avoidWhen": ["…"], "alternatives": ["Backblaze B2"],
+  "tags": ["free-tier", "s3-compatible", "cloudflare"]
+}
+```
+
+`category` must be in `categories`, every tag in a `tagGroups` group, and every alternative the name of another tool. Then run `node scripts/build-catalog.mjs`. Free tiers change, so check the pricing pages now and then.
+
 ## Submit a skill
 
 Use **Submit a skill** in the [SkillsHub artifact](https://claude.ai/artifact/SfR4xrQcGHQMMuurbGQLvJ): paste a GitHub link, optionally with a plugin name, category, description and tags. Submissions are saved in the artifact. A scheduled Claude task processes them once a day following [`catalog/PROCESSING.md`](catalog/PROCESSING.md): it copies the skill in, updates `UPSTREAM.json`, the marketplace and the catalog, pushes to `main`, republishes the artifact and marks each submission added or rejected. To process sooner, ask Claude to "process SkillsHub submissions".
