@@ -83,7 +83,7 @@ header { display: flex; flex-wrap: wrap; align-items: end; justify-content: spac
 @media (max-width: 760px) { .main { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
 
 /* Filters */
-aside, #tag-groups { display: grid; gap: 20px; min-width: 0; }
+aside, #tag-groups, #ttag-groups { display: grid; gap: 20px; min-width: 0; }
 @media (min-width: 761px) { aside { position: sticky; top: calc(16px + env(safe-area-inset-top, 0px)); } }
 .fgroup h2 {
   margin: 0 0 8px; font: 600 0.7rem var(--font-body); text-transform: uppercase;
@@ -192,6 +192,22 @@ form { display: grid; gap: 14px; }
 .unavailable a { color: var(--accent); }
 footer { color: var(--muted); font-size: 0.8rem; }
 footer code { font-size: 0.78rem; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.tab {
+  background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  padding: 8px 14px; cursor: pointer; font: 600 0.95rem var(--font-mono); color: var(--muted);
+}
+.tab:hover { color: var(--fg); }
+.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.tab .n { font: 500 0.75rem var(--font-mono); color: var(--muted); margin-left: 4px; }
+.view { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; min-width: 0; }
+.free { display: flex; gap: 8px; align-items: baseline; margin: 0; font-size: 0.88rem; max-width: 72ch; }
+.free .pill { color: var(--ok); }
+.free.none .pill { color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.85rem; }
+.links a { color: var(--accent); }
+.detail ul { margin: 0; padding-left: 18px; }
+.note { margin: 0; color: var(--muted); font-size: 0.82rem; }
 @media (prefers-reduced-motion: no-preference) { .chip, .copy { transition: background-color .12s, border-color .12s, color .12s; } }
 </style>
 <div class="wrap">
@@ -206,6 +222,12 @@ footer code { font-size: 0.78rem; }
     </div>
   </header>
 
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" type="button" role="tab" id="tab-skills" aria-controls="view-skills" aria-selected="true">Skills<span class="n" id="tab-skills-n"></span></button>
+    <button class="tab" type="button" role="tab" id="tab-tools" aria-controls="view-tools" aria-selected="false" tabindex="-1">Tools<span class="n" id="tab-tools-n"></span></button>
+  </nav>
+
+  <div class="view" id="view-skills" role="tabpanel" aria-labelledby="tab-skills">
   <section class="panel" id="submit-panel" hidden aria-labelledby="submit-title">
     <div>
       <h2 id="submit-title">Submit a skill</h2>
@@ -282,8 +304,38 @@ footer code { font-size: 0.78rem; }
       </div>
     </section>
   </div>
+  </div>
 
-  <footer>Generated from <code>catalog/skills.json</code> and each plugin's <code>SKILL.md</code>. Submissions are processed as described in <code>catalog/PROCESSING.md</code>.</footer>
+  <div class="view" id="view-tools" role="tabpanel" aria-labelledby="tab-tools" hidden>
+    <p class="note" id="tools-lead"></p>
+    <div class="search">
+      <input id="tq" type="search" aria-label="Search tools" placeholder="Search tools, e.g. “hosting”, “postgres”, “cloudflare”" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <div class="main">
+      <aside id="tfilters" class="collapsed">
+        <button class="filters-toggle" type="button" id="tfilters-toggle" aria-expanded="false">Filters <span id="tfilters-count" class="mono"></span></button>
+        <div class="fgroup">
+          <h2>Category</h2>
+          <div class="chips" id="tcat-chips"></div>
+        </div>
+        <div id="ttag-groups"></div>
+      </aside>
+      <section aria-live="polite">
+        <div class="status">
+          <span id="tcount"></span>
+          <button class="linkbtn" type="button" id="tclear" hidden>Clear search and filters</button>
+        </div>
+        <div class="list" id="tlist"></div>
+        <div class="empty" id="tempty" hidden>
+          <p>No tools match. Try fewer filters or a broader word.</p>
+          <button class="linkbtn" type="button" id="tclear2">Clear search and filters</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer>Generated from <code>catalog/skills.json</code>, <code>catalog/tools.json</code> and each plugin's <code>SKILL.md</code>. Submissions are processed as described in <code>catalog/PROCESSING.md</code>.</footer>
 </div>
 
 <script src="catalog.js"></script>
@@ -420,7 +472,8 @@ footer code { font-size: 0.78rem; }
   $('q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
   $('q').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.target.value = ''; state.q = ''; render(); } });
   document.addEventListener('keydown', (e) => {
-    if (e.key === '/' && document.activeElement !== $('q') && !e.metaKey && !e.ctrlKey) { e.preventDefault(); $('q').focus(); }
+    const input = document.querySelector('.view:not([hidden]) input[type="search"]');
+    if (e.key === '/' && input && document.activeElement !== input && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) && !e.metaKey && !e.ctrlKey) { e.preventDefault(); input.focus(); }
   });
   $('clear').addEventListener('click', clearAll);
   $('clear2').addEventListener('click', clearAll);
@@ -576,5 +629,163 @@ footer code { font-size: 0.78rem; }
       setUnavailable(err && err.code === 'invalid_argument' ? 'You don’t have access to submissions on this artifact.' : 'Submissions are unavailable right now. Reload the page later.');
     });
   });
+})();
+</script>
+<script>
+// Tools tab: a directory of services with free tiers and where each fits.
+(function () {
+  const { C, esc, $ } = window.__skillsHub || {};
+  if (!C) return;
+  const T = C.tools || { categories: [], tagGroups: {}, items: [] };
+  const state = { q: '', category: null, tags: new Set() };
+  const skillsTagline = $('tagline').textContent;
+  const toolsTagline = `${T.items.length} tools in ${T.categories.length} categories · what to use where`;
+  $('tab-skills-n').textContent = C.skills.length;
+  $('tab-tools-n').textContent = T.items.length;
+  $('tools-lead').textContent = T.note || '';
+
+  // Tabs, kept in the URL hash so a link can open the Tools tab.
+  const tabs = { skills: $('tab-skills'), tools: $('tab-tools') };
+  function show(name, focus) {
+    for (const [k, tab] of Object.entries(tabs)) {
+      const on = k === name;
+      tab.setAttribute('aria-selected', String(on)); tab.tabIndex = on ? 0 : -1;
+      $('view-' + k).hidden = !on;
+    }
+    $('submit-toggle').hidden = name !== 'skills';
+    $('tagline').textContent = name === 'tools' ? toolsTagline : skillsTagline;
+    if (focus) tabs[name].focus();
+    if (name === 'tools') render();
+  }
+  for (const [k, tab] of Object.entries(tabs)) {
+    tab.addEventListener('click', () => { history.replaceState(null, '', k === 'tools' ? '#tools' : '#'); show(k); });
+    tab.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const next = k === 'skills' ? 'tools' : 'skills';
+      history.replaceState(null, '', next === 'tools' ? '#tools' : '#'); show(next, true);
+    });
+  }
+
+  const terms = () => state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const norm = (s) => String(s).toLowerCase().replace(/[-_&]/g, ' ');
+  function highlight(text, ts) {
+    let html = esc(text);
+    if (!ts.length) return html;
+    const re = new RegExp('(' + ts.map((t) => esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+    return html.replace(re, '<mark>$1</mark>');
+  }
+  function score(t, ts) {
+    if (!ts.length) return 1;
+    const fields = [
+      [norm(t.name + ' ' + (t.vendor || '')), 6], [t.tags.map(norm).join(' '), 4], [norm(t.category), 4],
+      [norm(t.summary + ' ' + t.useFor.join(' ')), 2],
+      [norm([t.freeTier || '', ...t.avoidWhen].join(' ')), 1],
+    ];
+    let total = 0;
+    for (const raw of ts) {
+      const q = norm(raw); let best = 0;
+      for (const [text, w] of fields) if (text.includes(q)) best = Math.max(best, w);
+      if (!best) return 0;
+      total += best;
+    }
+    return total;
+  }
+  const matches = (t, ignore) =>
+    (ignore === 'category' || !state.category || t.category === state.category) &&
+    (ignore === 'tags' || [...state.tags].every((x) => t.tags.includes(x)));
+
+  function chip(label, count, pressed, onClick, disabled) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip';
+    b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    b.innerHTML = `${esc(label)}${count != null ? ` <span class="n">${count}</span>` : ''}`;
+    b.disabled = !!disabled && !pressed;
+    b.addEventListener('click', onClick);
+    return b;
+  }
+  const toggleTag = (x) => { state.tags.has(x) ? state.tags.delete(x) : state.tags.add(x); render(); };
+  const catOrder = Object.fromEntries(T.categories.map((c, i) => [c.name, i]));
+
+  function render() {
+    const ts = terms();
+    const searched = T.items.map((t) => ({ t, sc: score(t, ts) })).filter((x) => x.sc > 0);
+    const results = searched.filter((x) => matches(x.t)).sort((a, b) =>
+      b.sc - a.sc || catOrder[a.t.category] - catOrder[b.t.category] || a.t.name.localeCompare(b.t.name)).map((x) => x.t);
+
+    const cc = $('tcat-chips'); cc.replaceChildren();
+    const forCats = searched.filter((x) => matches(x.t, 'category'));
+    cc.append(chip('all', forCats.length, !state.category, () => { state.category = null; render(); }));
+    for (const c of T.categories) {
+      const n = forCats.filter((x) => x.t.category === c.name).length;
+      const b = chip(c.name, n, state.category === c.name, () => { state.category = state.category === c.name ? null : c.name; render(); }, n === 0);
+      b.title = c.description; cc.append(b);
+    }
+
+    const tg = $('ttag-groups'); tg.replaceChildren();
+    for (const [group, tags] of Object.entries(T.tagGroups)) {
+      const g = document.createElement('div'); g.className = 'fgroup';
+      g.innerHTML = `<h2>${esc(group)}</h2>`;
+      const box = document.createElement('div'); box.className = 'chips';
+      for (const x of tags) {
+        const n = results.filter((t) => t.tags.includes(x)).length;
+        box.append(chip(x, n, state.tags.has(x), () => toggleTag(x), n === 0));
+      }
+      g.append(box); tg.append(g);
+    }
+
+    const active = (state.category ? 1 : 0) + state.tags.size;
+    $('tfilters-count').textContent = active ? `${active} active` : '';
+    $('tclear').hidden = !(active || ts.length);
+    $('tcount').innerHTML = `<strong>${results.length}</strong> of ${T.items.length} tools`;
+    $('tempty').hidden = results.length > 0;
+    const list = $('tlist'); list.replaceChildren();
+    for (const t of results) list.append(card(t, ts));
+  }
+
+  function card(t, ts) {
+    const el = document.createElement('article'); el.className = 'skill';
+    const hasFree = t.tags.includes('free-tier');
+    el.innerHTML = `
+      <div class="skill-head">
+        <h3>${highlight(t.name, ts)}</h3>
+        <div class="meta"><span class="cat">${esc(t.category)}</span>${t.vendor ? `<span>${esc(t.vendor)}</span>` : ''}</div>
+      </div>
+      <p class="summary">${highlight(t.summary, ts)}</p>
+      ${t.freeTier ? `<p class="free${hasFree ? '' : ' none'}"><span class="pill">${hasFree ? 'Free tier' : 'Pricing'}</span><span>${highlight(t.freeTier, ts)}</span></p>` : ''}
+      <div class="chips tags"></div>
+      <div class="row">
+        <details class="more"><summary>Where it fits</summary></details>
+        <div class="links"><a href="${esc(t.url)}" target="_blank" rel="noopener">Website</a>${t.pricingUrl ? `<a href="${esc(t.pricingUrl)}" target="_blank" rel="noopener">Pricing</a>` : ''}</div>
+      </div>`;
+    const tagBox = el.querySelector('.tags');
+    for (const x of t.tags) tagBox.append(chip(x, null, state.tags.has(x), () => toggleTag(x)));
+    const d = document.createElement('div'); d.className = 'detail';
+    const ul = (xs) => `<ul>${xs.map((x) => `<li>${highlight(x, ts)}</li>`).join('')}</ul>`;
+    const rows = [];
+    if (t.useFor.length) rows.push(['Use for', ul(t.useFor)]);
+    if (t.avoidWhen.length) rows.push(['Avoid when', ul(t.avoidWhen)]);
+    d.innerHTML = `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+    if (t.alternatives.length) {
+      const dl = d.querySelector('dl');
+      const dt = document.createElement('dt'); dt.textContent = 'Alternatives';
+      const dd = document.createElement('dd'); const box = document.createElement('div'); box.className = 'chips';
+      for (const a of t.alternatives) box.append(chip(a, null, false, () => { state.q = a; state.category = null; state.tags.clear(); $('tq').value = a; render(); window.scrollTo({ top: 0 }); }));
+      dd.append(box); dl.append(dt, dd);
+    }
+    el.querySelector('details').append(d);
+    return el;
+  }
+
+  function clearAll() { state.q = ''; state.category = null; state.tags.clear(); $('tq').value = ''; render(); $('tq').focus(); }
+  $('tq').addEventListener('input', (e) => { state.q = e.target.value; render(); });
+  $('tq').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.target.value = ''; state.q = ''; render(); } });
+  $('tclear').addEventListener('click', clearAll);
+  $('tclear2').addEventListener('click', clearAll);
+  $('tfilters-toggle').addEventListener('click', () => {
+    const f = $('tfilters'); const collapsed = f.classList.toggle('collapsed');
+    $('tfilters-toggle').setAttribute('aria-expanded', String(!collapsed));
+  });
+
+  show(location.hash === '#tools' ? 'tools' : 'skills');
 })();
 </script>
