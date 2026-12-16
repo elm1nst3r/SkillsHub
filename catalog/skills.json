@@ -64,7 +64,12 @@
       "obsidian",
       "social-media",
       "instagram",
-      "video-scripts"
+      "video-scripts",
+      "motion",
+      "gestures",
+      "mobile",
+      "react-native",
+      "swift"
     ],
     "Workflow": [
       "pull-request",
@@ -77,13 +82,16 @@
       "publishing",
       "templates",
       "cli",
-      "automation"
+      "automation",
+      "prototyping",
+      "testing"
     ],
     "Style": [
       "isometric",
       "editorial",
       "line-art",
-      "anti-slop"
+      "anti-slop",
+      "polish"
     ]
   },
   "skills": {
@@ -344,7 +352,7 @@
     },
     "ig-caption": {
       "category": "Social media",
-      "summary": "Writes an Instagram caption that survives the “more” cut, with one ask, search terms and three hashtags, and lints it.",
+      "summary": "Writes an Instagram caption that survives the \u201cmore\u201d cut, with one ask, search terms and three hashtags, and lints it.",
       "tags": [
         "instagram",
         "social-media",
@@ -354,7 +362,7 @@
     },
     "ig-carousel": {
       "category": "Social media",
-      "summary": "Builds an Instagram carousel: the cover, slide-by-slide copy and 1080×1350 files to upload.",
+      "summary": "Builds an Instagram carousel: the cover, slide-by-slide copy and 1080\u00d71350 files to upload.",
       "tags": [
         "instagram",
         "social-media",
@@ -480,6 +488,282 @@
         "anti-slop"
       ],
       "example": "/impeccable audit src/pages/pricing"
+    },
+    "animate": {
+      "category": "Motion",
+      "summary": "Builds a web animation from scratch, choosing purpose, tool, properties, curve, duration and interruption, then writes the code.",
+      "tags": [
+        "animation",
+        "motion",
+        "ui-design",
+        "frontend",
+        "css",
+        "react",
+        "polish"
+      ],
+      "example": "Animate the dropdown open and close so it feels snappy"
+    },
+    "animate-expo": {
+      "category": "Motion",
+      "summary": "Builds React Native and Expo animations with Reanimated, Gesture Handler and haptics that run smoothly on device.",
+      "tags": [
+        "animation",
+        "motion",
+        "react-native",
+        "mobile",
+        "gestures",
+        "ui-design"
+      ],
+      "example": "Add a spring press effect and haptics to this Expo button"
+    },
+    "animation-performance": {
+      "category": "Motion",
+      "summary": "Diagnoses and fixes janky web animations so they stay in the frame budget, using composite-only properties and off-main-thread motion.",
+      "tags": [
+        "animation",
+        "motion",
+        "performance",
+        "frontend",
+        "css",
+        "web-platform"
+      ],
+      "example": "This modal animation stutters on scroll, find out why"
+    },
+    "animation-vocabulary": {
+      "category": "Motion",
+      "summary": "Names the motion effect you are describing, turning a vague phrase into the exact term to prompt with.",
+      "tags": [
+        "animation",
+        "motion",
+        "guidance",
+        "ui-design"
+      ],
+      "example": "What's it called when a popover bounces in?"
+    },
+    "apple-design": {
+      "category": "UI design",
+      "summary": "Applies Apple's interface and fluid-motion principles to the web: springs, momentum, materials, typography and reduced motion.",
+      "tags": [
+        "ui-design",
+        "motion",
+        "gestures",
+        "animation",
+        "guidance",
+        "polish",
+        "frontend"
+      ],
+      "example": "Make this sheet feel like iOS: springy, interruptible, translucent"
+    },
+    "ask-emil": {
+      "category": "UI design",
+      "summary": "Recommends which of Emil's skills or flows fits your situation.",
+      "tags": [
+        "ui-design",
+        "motion",
+        "guidance"
+      ],
+      "example": "/ask-emil my app feels sluggish, where do I start?"
+    },
+    "ask-sonner": {
+      "category": "Web development",
+      "summary": "Sets up and troubleshoots Sonner toasts in React: Toaster wiring, promise toasts, styling, theming and positioning.",
+      "tags": [
+        "react",
+        "frontend",
+        "ui-design",
+        "guidance"
+      ],
+      "example": "My Sonner toasts don't follow dark mode, fix it"
+    },
+    "break-ui": {
+      "category": "UI design",
+      "summary": "Stress-tests a component with worst-case data behind a demo/worst-case toggle and reports every break with its fix.",
+      "tags": [
+        "ui-design",
+        "frontend",
+        "testing",
+        "audit",
+        "react"
+      ],
+      "example": "Try the worst case on the user profile card"
+    },
+    "choreograph": {
+      "category": "Motion",
+      "summary": "Coordinates several elements animating together, setting order, overlap and stillness so a group reads as one motion.",
+      "tags": [
+        "animation",
+        "motion",
+        "ui-design",
+        "frontend",
+        "react",
+        "polish"
+      ],
+      "example": "Stagger the dashboard cards' entrance so it doesn't feel mechanical"
+    },
+    "emil-design-eng": {
+      "category": "UI design",
+      "summary": "Applies Emil Kowalski's design-engineering rules for component polish: press states, popover origin, tooltip timing, transitions.",
+      "tags": [
+        "ui-design",
+        "polish",
+        "motion",
+        "frontend",
+        "guidance",
+        "code-review"
+      ],
+      "example": "Polish the interactions on this command menu"
+    },
+    "find-animation-opportunities": {
+      "category": "Motion",
+      "summary": "Finds places in a codebase that should animate but don't, and proposes motion with exact values without implementing it.",
+      "tags": [
+        "animation",
+        "motion",
+        "codebase",
+        "audit",
+        "frontend",
+        "ui-design"
+      ],
+      "example": "What could be animated in this app?"
+    },
+    "fix-layout-shift": {
+      "category": "Web development",
+      "summary": "Finds and fixes every layout shift on throttled loads at mobile and desktop widths, with before/after videos of each fix.",
+      "tags": [
+        "performance",
+        "frontend",
+        "css",
+        "web-platform",
+        "audit",
+        "video",
+        "testing"
+      ],
+      "example": "Find and fix the layout shift on the pricing page"
+    },
+    "gestures": {
+      "category": "Motion",
+      "summary": "Builds drag, swipe and sheet interactions that track the finger 1:1, release with momentum and stay interruptible.",
+      "tags": [
+        "gestures",
+        "motion",
+        "animation",
+        "frontend",
+        "react",
+        "mobile",
+        "ui-design"
+      ],
+      "example": "Build a swipe-to-dismiss card with snap points"
+    },
+    "improve-animations": {
+      "category": "Motion",
+      "summary": "Audits a codebase's motion and writes a prioritized report plus self-contained fix plans for other agents to execute.",
+      "tags": [
+        "animation",
+        "motion",
+        "audit",
+        "codebase",
+        "planning",
+        "frontend"
+      ],
+      "example": "Audit the animations in this app and plan the fixes"
+    },
+    "interrupt-ui": {
+      "category": "Motion",
+      "summary": "Interrupts every animation halfway, finds the ones that jump, restart or block input, and fixes the cause.",
+      "tags": [
+        "animation",
+        "motion",
+        "testing",
+        "audit",
+        "frontend",
+        "ui-design"
+      ],
+      "example": "Check whether the menu and drawer animations are interruptible"
+    },
+    "learn-taste": {
+      "category": "UI design",
+      "summary": "Turns a session's design corrections into rules with their reasons, in DESIGN.md, a project skill or a lint check.",
+      "tags": [
+        "ui-design",
+        "design-system",
+        "guidance",
+        "automation"
+      ],
+      "example": "/learn-taste"
+    },
+    "mobile-native": {
+      "category": "UI design",
+      "summary": "Makes a web app feel native on phones by fixing sticky hover, 100vh, input zoom, tap delays, safe areas and similar issues.",
+      "tags": [
+        "mobile",
+        "css",
+        "frontend",
+        "ui-design",
+        "polish",
+        "web-platform"
+      ],
+      "example": "It works in Chrome but feels wrong on my phone, fix it"
+    },
+    "pick-ui-library": {
+      "category": "Web development",
+      "summary": "Recommends a frontend library from a curated list for primitives, toasts, drawers, command menus, charts and more.",
+      "tags": [
+        "frontend",
+        "react",
+        "guidance",
+        "ui-design"
+      ],
+      "example": "/pick-ui-library I need a command menu"
+    },
+    "prototype": {
+      "category": "UI design",
+      "summary": "Builds several genuinely different versions of a UI piece behind a live picker so you can compare and promote one.",
+      "tags": [
+        "prototyping",
+        "ui-design",
+        "frontend",
+        "interactive",
+        "react"
+      ],
+      "example": "/prototype three takes on the onboarding checklist"
+    },
+    "remove-animations": {
+      "category": "Motion",
+      "summary": "Finds animations an interface doesn't need and removes them, cleaning up what they leave behind without adding motion.",
+      "tags": [
+        "animation",
+        "motion",
+        "audit",
+        "codebase",
+        "frontend",
+        "performance"
+      ],
+      "example": "The app feels over-animated, tone it down"
+    },
+    "review-animations": {
+      "category": "Motion",
+      "summary": "Reviews animation code against a strict craft bar and flags easing, duration, origin and interruption problems.",
+      "tags": [
+        "animation",
+        "motion",
+        "code-review",
+        "pull-request",
+        "frontend",
+        "polish"
+      ],
+      "example": "/review-animations on this diff"
+    },
+    "write-swift": {
+      "category": "Swift",
+      "summary": "Writes and reviews modern Swift: value types, Swift 6 concurrency, generics, API design, performance and Swift Testing.",
+      "tags": [
+        "swift",
+        "mobile",
+        "guidance",
+        "code-review",
+        "performance"
+      ],
+      "example": "Fix this Swift 6 data-race error in my view model"
     }
   }
 }

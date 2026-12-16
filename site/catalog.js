@@ -65,7 +65,12 @@ window.SKILLS_CATALOG = {
       "obsidian",
       "social-media",
       "instagram",
-      "video-scripts"
+      "video-scripts",
+      "motion",
+      "gestures",
+      "mobile",
+      "react-native",
+      "swift"
     ],
     "Workflow": [
       "pull-request",
@@ -78,13 +83,16 @@ window.SKILLS_CATALOG = {
       "publishing",
       "templates",
       "cli",
-      "automation"
+      "automation",
+      "prototyping",
+      "testing"
     ],
     "Style": [
       "isometric",
       "editorial",
       "line-art",
-      "anti-slop"
+      "anti-slop",
+      "polish"
     ]
   },
   "plugins": [
@@ -185,6 +193,16 @@ window.SKILLS_CATALOG = {
       "author": "Paul Bakaus",
       "commands": [],
       "install": "/plugin install impeccable@skillshub"
+    },
+    {
+      "name": "emil",
+      "description": "Emil Kowalski's UI craft skills: build, review and audit animation, gestures, layout shift, mobile polish, prototyping and Swift (22 skills).",
+      "version": "1.0.0",
+      "license": "MIT",
+      "upstream": "https://github.com/emilkowalski/skills",
+      "author": "Emil Kowalski",
+      "commands": [],
+      "install": "/plugin install emil@skillshub"
     }
   ],
   "skills": [
@@ -766,6 +784,414 @@ window.SKILLS_CATALOG = {
       "argumentHint": "[shape · audit|critique · animate|bolder|colorize|delight|layout|overdrive|quieter|typeset · adapt|clarify|distill · harden|onboard|optimize|polish · init|document|extract|live|generate] [target]",
       "description": "Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN.md).",
       "path": "plugins/impeccable/skills/impeccable/SKILL.md"
+    },
+    {
+      "name": "animate",
+      "plugin": "emil",
+      "category": "Motion",
+      "summary": "Builds a web animation from scratch, choosing purpose, tool, properties, curve, duration and interruption, then writes the code.",
+      "tags": [
+        "animation",
+        "motion",
+        "ui-design",
+        "frontend",
+        "css",
+        "react",
+        "polish"
+      ],
+      "requires": [],
+      "example": "Animate the dropdown open and close so it feels snappy",
+      "argumentHint": null,
+      "description": "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use review-animations; for auditing a whole codebase use improve-animations.",
+      "path": "plugins/emil/skills/animate/SKILL.md"
+    },
+    {
+      "name": "animate-expo",
+      "plugin": "emil",
+      "category": "Motion",
+      "summary": "Builds React Native and Expo animations with Reanimated, Gesture Handler and haptics that run smoothly on device.",
+      "tags": [
+        "animation",
+        "motion",
+        "react-native",
+        "mobile",
+        "gestures",
+        "ui-design"
+      ],
+      "requires": [],
+      "example": "Add a spring press effect and haptics to this Expo button",
+      "argumentHint": null,
+      "description": "Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate, which thread it runs on, which properties, spring or timing, how the gesture hands off, how it degrades. Writes the implementation with Reanimated, Gesture Handler, Expo Router and expo-haptics. Use when animating anything in an Expo app, adding gestures, sheets, screen transitions, press feedback or haptics, or fixing motion that stutters on device. For web animation use `animate`.",
+      "path": "plugins/emil/skills/animate-expo/SKILL.md"
+    },
+    {
+      "name": "animation-performance",
+      "plugin": "emil",
+      "category": "Motion",
+      "summary": "Diagnoses and fixes janky web animations so they stay in the frame budget, using composite-only properties and off-main-thread motion.",
+      "tags": [
+        "animation",
+        "motion",
+        "performance",
+        "frontend",
+        "css",
+        "web-platform"
+      ],
+      "requires": [],
+      "example": "This modal animation stutters on scroll, find out why",
+      "argumentHint": null,
+      "description": "Keep web animations inside the frame budget — animate composite-only properties, keep motion off the main thread when the page is busy, and find the cause when an animation drops frames. Use when an animation is janky, choppy, stutters, or drops frames; when choosing which property to animate; when deciding between CSS and JS animation on performance grounds; or when reaching for `will-change` or GPU layers. For choosing easing, duration, or whether to animate at all use animate; for reviewing motion as a whole use review-animations.",
+      "path": "plugins/emil/skills/animation-performance/SKILL.md"
+    },
+    {
+      "name": "animation-vocabulary",
+      "plugin": "emil",
+      "category": "Motion",
+      "summary": "Names the motion effect you are describing, turning a vague phrase into the exact term to prompt with.",
+      "tags": [
+        "animation",
+        "motion",
+        "guidance",
+        "ui-design"
+      ],
+      "requires": [],
+      "example": "What's it called when a popover bounces in?",
+      "argumentHint": null,
+      "description": "Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term (\"the bouncy thing when a popover opens\" → Pop in; \"the iOS rubber-band scroll\" → Rubber-banding). Use when the user asks \"what's it called when…\", or describes a motion effect without knowing its name and wants the right word to prompt an AI or designer with. For naming an effect, not designing or building one.",
+      "path": "plugins/emil/skills/animation-vocabulary/SKILL.md"
+    },
+    {
+      "name": "apple-design",
+      "plugin": "emil",
+      "category": "UI design",
+      "summary": "Applies Apple's interface and fluid-motion principles to the web: springs, momentum, materials, typography and reduced motion.",
+      "tags": [
+        "ui-design",
+        "motion",
+        "gestures",
+        "animation",
+        "guidance",
+        "polish",
+        "frontend"
+      ],
+      "requires": [],
+      "example": "Make this sheet feel like iOS: springy, interruptible, translucent",
+      "argumentHint": null,
+      "description": "Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible transitions, translucent materials and depth, typography (optical sizing, tracking, leading), reduced-motion, or the design foundations (feedback, spatial consistency, restraint) behind Apple-style interfaces.",
+      "path": "plugins/emil/skills/apple-design/SKILL.md"
+    },
+    {
+      "name": "ask-emil",
+      "plugin": "emil",
+      "category": "UI design",
+      "summary": "Recommends which of Emil's skills or flows fits your situation.",
+      "tags": [
+        "ui-design",
+        "motion",
+        "guidance"
+      ],
+      "requires": [],
+      "example": "/ask-emil my app feels sluggish, where do I start?",
+      "argumentHint": null,
+      "description": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
+      "path": "plugins/emil/skills/ask-emil/SKILL.md"
+    },
+    {
+      "name": "ask-sonner",
+      "plugin": "emil",
+      "category": "Web development",
+      "summary": "Sets up and troubleshoots Sonner toasts in React: Toaster wiring, promise toasts, styling, theming and positioning.",
+      "tags": [
+        "react",
+        "frontend",
+        "ui-design",
+        "guidance"
+      ],
+      "requires": [],
+      "example": "My Sonner toasts don't follow dark mode, fix it",
+      "argumentHint": null,
+      "description": "Guide to Sonner, the React toast library — install and wire up the Toaster, pick the right toast() call, promise and loading toasts, updating, dismissing and persisting toasts, styling, theming and icons, positioning and multiple toasters. Use when working with Sonner or troubleshooting it — toasts that don't appear, appear twice, lose their styles, ignore Tailwind classes, sit behind a modal, or don't follow dark mode.",
+      "path": "plugins/emil/skills/ask-sonner/SKILL.md"
+    },
+    {
+      "name": "break-ui",
+      "plugin": "emil",
+      "category": "UI design",
+      "summary": "Stress-tests a component with worst-case data behind a demo/worst-case toggle and reports every break with its fix.",
+      "tags": [
+        "ui-design",
+        "frontend",
+        "testing",
+        "audit",
+        "react"
+      ],
+      "requires": [],
+      "example": "Try the worst case on the user profile card",
+      "argumentHint": null,
+      "description": "Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers — then render it behind a \"Demo data / Worst case\" toggle and report everything that broke, with the fix for each. Use when the user asks to stress-test, break, or find edge cases in a component or screen, or to \"try the worst case\". For visual design critique use emil-design-eng; for motion use review-animations.",
+      "path": "plugins/emil/skills/break-ui/SKILL.md"
+    },
+    {
+      "name": "choreograph",
+      "plugin": "emil",
+      "category": "Motion",
+      "summary": "Coordinates several elements animating together, setting order, overlap and stillness so a group reads as one motion.",
+      "tags": [
+        "animation",
+        "motion",
+        "ui-design",
+        "frontend",
+        "react",
+        "polish"
+      ],
+      "requires": [],
+      "example": "Stagger the dashboard cards' entrance so it doesn't feel mechanical",
+      "argumentHint": null,
+      "description": "Coordinate several elements that animate together — decide what moves, in what order, how much they overlap, and what stays still — so a group reads as one intentional motion instead of a pile of separate animations. Use when building or fixing a staggered list, a hero entrance, a view swap inside a container, a multi-step flow, an element leaving while its siblings close the gap, a morph between rich states, or any interaction with several moving parts (icon + background + lines, panel + content, items flying into a target). Triggers on — stagger, sequence, choreography, \"one after another\", crossfade, AnimatePresence mode, hero entrance, multi-step, useAnimate, \"feels mechanical\", \"too much going on\", \"feels slow to open\".",
+      "path": "plugins/emil/skills/choreograph/SKILL.md"
+    },
+    {
+      "name": "emil-design-eng",
+      "plugin": "emil",
+      "category": "UI design",
+      "summary": "Applies Emil Kowalski's design-engineering rules for component polish: press states, popover origin, tooltip timing, transitions.",
+      "tags": [
+        "ui-design",
+        "polish",
+        "motion",
+        "frontend",
+        "guidance",
+        "code-review"
+      ],
+      "requires": [],
+      "example": "Polish the interactions on this command menu",
+      "argumentHint": null,
+      "description": "Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use when building or reviewing a UI component's interactions and polish (press and hover states, popover origin, tooltip timing, transitions vs keyframes, clip-path techniques, drag details) and no narrower skill fits.",
+      "path": "plugins/emil/skills/emil-design-eng/SKILL.md"
+    },
+    {
+      "name": "find-animation-opportunities",
+      "plugin": "emil",
+      "category": "Motion",
+      "summary": "Finds places in a codebase that should animate but don't, and proposes motion with exact values without implementing it.",
+      "tags": [
+        "animation",
+        "motion",
+        "codebase",
+        "audit",
+        "frontend",
+        "ui-design"
+      ],
+      "requires": [],
+      "example": "What could be animated in this app?",
+      "argumentHint": null,
+      "description": "Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't. Read-only; it proposes motion with exact values, it does not implement it. Use when the user asks \"what could be animated here?\" or wants to \"make this feel more alive\". For fixing existing animations, use improve-animations or review-animations instead.",
+      "path": "plugins/emil/skills/find-animation-opportunities/SKILL.md"
+    },
+    {
+      "name": "fix-layout-shift",
+      "plugin": "emil",
+      "category": "Web development",
+      "summary": "Finds and fixes every layout shift on throttled loads at mobile and desktop widths, with before/after videos of each fix.",
+      "tags": [
+        "performance",
+        "frontend",
+        "css",
+        "web-platform",
+        "audit",
+        "video",
+        "testing"
+      ],
+      "requires": [],
+      "example": "Find and fix the layout shift on the pricing page",
+      "argumentHint": null,
+      "description": "Find and fix every layout shift in an app — content that jumps when fonts, images, or data arrive, buttons that move right before you click them, text that changes width when a number updates, and shifts that happen after interaction, not just on load. Loads every page on a slow connection with the cache disabled at mobile and desktop widths, records each shift with the elements that moved, fixes the cause instead of the symptom, and records a before/after video of every fix. Use when asked to find, audit, or fix layout shift, CLS, jumping or jumpy content, janky loading, \"the button moved when I clicked\", or flicker on load. For motion that feels wrong use review-animations; for dropped frames use animation-performance.",
+      "path": "plugins/emil/skills/fix-layout-shift/SKILL.md"
+    },
+    {
+      "name": "gestures",
+      "plugin": "emil",
+      "category": "Motion",
+      "summary": "Builds drag, swipe and sheet interactions that track the finger 1:1, release with momentum and stay interruptible.",
+      "tags": [
+        "gestures",
+        "motion",
+        "animation",
+        "frontend",
+        "react",
+        "mobile",
+        "ui-design"
+      ],
+      "requires": [],
+      "example": "Build a swipe-to-dismiss card with snap points",
+      "argumentHint": null,
+      "description": "Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible. Use when building or fixing anything the user drags, swipes, flings, holds, or dismisses with a gesture — drawers, sheets, swipe-to-dismiss toasts and cards, drag-to-reorder, pull-to-refresh, hold-to-confirm — or when a gesture feels laggy, disconnected from the finger, jumps on release, or can't be caught mid-animation. Triggers on — gesture, drag, swipe, fling, sheet, snap points, Base UI Drawer, Vaul, Motion drag props, rubber-band, pull to refresh, hold to delete, touch-action, \"doesn't follow my finger\", \"jumps when I let go\", \"can't grab it mid-animation\".",
+      "path": "plugins/emil/skills/gestures/SKILL.md"
+    },
+    {
+      "name": "improve-animations",
+      "plugin": "emil",
+      "category": "Motion",
+      "summary": "Audits a codebase's motion and writes a prioritized report plus self-contained fix plans for other agents to execute.",
+      "tags": [
+        "animation",
+        "motion",
+        "audit",
+        "codebase",
+        "planning",
+        "frontend"
+      ],
+      "requires": [],
+      "example": "Audit the animations in this app and plan the fixes",
+      "argumentHint": null,
+      "description": "Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper models) to execute. Read-only on source code — it plans improvements, it does not apply them. Use when the user asks to \"improve the animations\", \"audit the motion\", \"make this app feel better\", or wants a roadmap of animation fixes rather than a review of a single diff.",
+      "path": "plugins/emil/skills/improve-animations/SKILL.md"
+    },
+    {
+      "name": "interrupt-ui",
+      "plugin": "emil",
+      "category": "Motion",
+      "summary": "Interrupts every animation halfway, finds the ones that jump, restart or block input, and fixes the cause.",
+      "tags": [
+        "animation",
+        "motion",
+        "testing",
+        "audit",
+        "frontend",
+        "ui-design"
+      ],
+      "requires": [],
+      "example": "Check whether the menu and drawer animations are interruptible",
+      "argumentHint": null,
+      "description": "Make every animation interruptible — interrupt each one halfway, find the ones that jump, restart, ignore clicks, or block the page, and fix the cause. Use when an animation jumps or restarts when triggered quickly, when a dialog, menu, or drawer can't be closed while it's opening, when clicks are ignored until an animation finishes, or when asked to check whether animations are interruptible. For building a drag or swipe from scratch use gestures; for reviewing easing and duration use review-animations.",
+      "path": "plugins/emil/skills/interrupt-ui/SKILL.md"
+    },
+    {
+      "name": "learn-taste",
+      "plugin": "emil",
+      "category": "UI design",
+      "summary": "Turns a session's design corrections into rules with their reasons, in DESIGN.md, a project skill or a lint check.",
+      "tags": [
+        "ui-design",
+        "design-system",
+        "guidance",
+        "automation"
+      ],
+      "requires": [],
+      "example": "/learn-taste",
+      "argumentHint": null,
+      "description": "Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a lint check.",
+      "path": "plugins/emil/skills/learn-taste/SKILL.md"
+    },
+    {
+      "name": "mobile-native",
+      "plugin": "emil",
+      "category": "UI design",
+      "summary": "Makes a web app feel native on phones by fixing sticky hover, 100vh, input zoom, tap delays, safe areas and similar issues.",
+      "tags": [
+        "mobile",
+        "css",
+        "frontend",
+        "ui-design",
+        "polish",
+        "web-platform"
+      ],
+      "requires": [],
+      "example": "It works in Chrome but feels wrong on my phone, fix it",
+      "argumentHint": null,
+      "description": "Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate \"a website in a browser\" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, pull-to-refresh hijacking scroll, content under the notch, long-press selecting button text, carousels that scroll the wrong way, mismatched status bars, and the rule that you test on real hardware. Use when a web app is being built for or reviewed on mobile, when something \"works in Chrome but feels wrong on my phone\", when building a PWA, a bottom sheet, a carousel, a full-screen layout, or any touch interaction. For motion itself use animate; for React Native use animate-expo.",
+      "path": "plugins/emil/skills/mobile-native/SKILL.md"
+    },
+    {
+      "name": "pick-ui-library",
+      "plugin": "emil",
+      "category": "Web development",
+      "summary": "Recommends a frontend library from a curated list for primitives, toasts, drawers, command menus, charts and more.",
+      "tags": [
+        "frontend",
+        "react",
+        "guidance",
+        "ui-design"
+      ],
+      "requires": [],
+      "example": "/pick-ui-library I need a command menu",
+      "argumentHint": null,
+      "description": "Pick the library for a frontend task from a curated list — primitives, toasts, drawers, command menus, OTP, numbers, charts, virtualization, drag and drop, state, styling.",
+      "path": "plugins/emil/skills/pick-ui-library/SKILL.md"
+    },
+    {
+      "name": "prototype",
+      "plugin": "emil",
+      "category": "UI design",
+      "summary": "Builds several genuinely different versions of a UI piece behind a live picker so you can compare and promote one.",
+      "tags": [
+        "prototyping",
+        "ui-design",
+        "frontend",
+        "interactive",
+        "react"
+      ],
+      "requires": [],
+      "example": "/prototype three takes on the onboarding checklist",
+      "argumentHint": null,
+      "description": "Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right.",
+      "path": "plugins/emil/skills/prototype/SKILL.md"
+    },
+    {
+      "name": "remove-animations",
+      "plugin": "emil",
+      "category": "Motion",
+      "summary": "Finds animations an interface doesn't need and removes them, cleaning up what they leave behind without adding motion.",
+      "tags": [
+        "animation",
+        "motion",
+        "audit",
+        "codebase",
+        "frontend",
+        "performance"
+      ],
+      "requires": [],
+      "example": "The app feels over-animated, tone it down",
+      "argumentHint": null,
+      "description": "Find the animations an interface doesn't need and remove them — motion on keyboard actions, high-frequency surfaces, functional data, and decoration with no purpose — then clean up what they leave behind. Edits code, but only to subtract; it never adds or retunes motion. Use when the user says the app \"feels slow\", \"has too much animation\", \"feels over-animated\", wants to \"tone down the motion\", or asks what animations to remove. For finding places that should animate, use find-animation-opportunities; for fixing animations that should stay, use improve-animations or review-animations.",
+      "path": "plugins/emil/skills/remove-animations/SKILL.md"
+    },
+    {
+      "name": "review-animations",
+      "plugin": "emil",
+      "category": "Motion",
+      "summary": "Reviews animation code against a strict craft bar and flags easing, duration, origin and interruption problems.",
+      "tags": [
+        "animation",
+        "motion",
+        "code-review",
+        "pull-request",
+        "frontend",
+        "polish"
+      ],
+      "requires": [],
+      "example": "/review-animations on this diff",
+      "argumentHint": null,
+      "description": "Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned.",
+      "path": "plugins/emil/skills/review-animations/SKILL.md"
+    },
+    {
+      "name": "write-swift",
+      "plugin": "emil",
+      "category": "Swift",
+      "summary": "Writes and reviews modern Swift: value types, Swift 6 concurrency, generics, API design, performance and Swift Testing.",
+      "tags": [
+        "swift",
+        "mobile",
+        "guidance",
+        "code-review",
+        "performance"
+      ],
+      "requires": [],
+      "example": "Fix this Swift 6 data-race error in my view model",
+      "argumentHint": null,
+      "description": "How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurrency (@concurrent, main-actor-by-default, actors, task groups), protocols and generics (some vs any), API design, performance and ARC, Swift Testing, macros, and the modern language features agents don't know about yet. Use when writing, reviewing, or migrating Swift, or when a concurrency error, a hang, a data race, a retain cycle, or a performance problem needs fixing.",
+      "path": "plugins/emil/skills/write-swift/SKILL.md"
     }
   ]
 };

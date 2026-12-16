@@ -60,6 +60,12 @@
       "source": "./plugins/impeccable",
       "description": "Design fluency for frontend work: one skill with 24 commands to shape, audit, critique, polish and animate UI.",
       "category": "design"
+    },
+    {
+      "name": "emil",
+      "source": "./plugins/emil",
+      "description": "Emil Kowalski's UI craft skills: build, review and audit animation, gestures, layout shift, mobile polish, prototyping and Swift (22 skills).",
+      "category": "design"
     }
   ]
 }

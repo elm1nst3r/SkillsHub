@@ -28,6 +28,7 @@ Private repo: make sure `gh auth login` (or a `GITHUB_TOKEN`) works in the envir
 | `xlsx-artifacts` | `xlsx`, `web-artifacts-builder` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
 | `instagram-agent` | 13 `ig-*` skills | [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | MIT |
 | `impeccable` | `impeccable` (+ agents and hooks) | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 |
+| `emil` | 22 skills: `animate`, `gestures`, `review-animations`, `break-ui`, `prototype`, `write-swift`, … | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT |
 
 Skills are vendored (copied) so they keep working if upstream changes or disappears. Pinned commits are in `UPSTREAM.json`; each plugin folder keeps its upstream license.
 

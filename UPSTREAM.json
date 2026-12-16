@@ -201,5 +201,28 @@
         "NOTICE.md"
       ]
     ]
+  },
+  "emil": {
+    "repo": "emilkowalski/skills",
+    "ref": null,
+    "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+    "copy": [
+      [
+        "skills",
+        "skills"
+      ],
+      [
+        ".claude-plugin/plugin.json",
+        ".claude-plugin/plugin.json"
+      ],
+      [
+        ".claude-plugin/icon.png",
+        ".claude-plugin/icon.png"
+      ],
+      [
+        "LICENSE",
+        "LICENSE"
+      ]
+    ]
   }
 }
